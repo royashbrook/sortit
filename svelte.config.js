@@ -16,8 +16,8 @@ export default {
     // The mounted update controller owns registration, polling and consent.
     serviceWorker: {
       register: false,
-      // Static-host control files return 404 and cannot join an atomic precache.
-      files: path => !['_headers', '_redirects'].includes(path),
+      // Host control files return 404. The share card is only for link previews.
+      files: path => !['_headers', '_redirects', 'og.png'].includes(path),
     },
   },
 }
