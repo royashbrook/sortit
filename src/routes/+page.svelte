@@ -386,6 +386,7 @@
         <button class="big secondary" onclick={() => { store.startDaily(); close() }}>TODAY'S PUZZLE</button>
         <button class="big secondary" onclick={() => store.openDialog('howto')}>HOW TO PLAY</button>
         <button class="big secondary sound-toggle" class:muted onclick={toggleSound} aria-pressed={!muted}>SOUND {muted ? 'OFF' : 'ON'}</button>
+        <button type="button" id="game-files" class="big secondary" onclick={() => location.replace('/transfer.html')}>Save / load files</button>
         <button class="big secondary" onclick={() => openTransfer()}>MOVE MY SAVE</button>
         {#if installable}<button class="big secondary" onclick={doInstall}>ADD TO HOME SCREEN</button>{/if}
         <button class="big secondary" onclick={() => store.openDialog('about')}>ABOUT</button>
