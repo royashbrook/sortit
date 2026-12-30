@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { assertCurrentDeploy } from './release-artifact.mjs'
 
 const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')
@@ -7,7 +7,8 @@ const deploy = read('.github/workflows/deploy-site.yml')
 const check = read('.github/workflows/pr-check.yml')
 const pkg = JSON.parse(read('package.json'))
 const headers = read('static/_headers')
-for (const path of ['/', '/index.html']) {
+const pages = readdirSync(new URL('../static/', import.meta.url), { recursive: true }).filter(name => name.endsWith('.html'))
+for (const path of ['/', '/index.html', ...pages.flatMap(name => ['/' + name, '/' + name.slice(0, -5)])]) {
   const block = headers.split('\n\n').flatMap(part => part.split(/\n(?=\/)/)).find(part => part.startsWith(`${path}\n`))
   assert.match(block ?? '', /Cache-Control: no-store, no-transform/, `${path} preserves uncached, unmodified HTML`)
 }
